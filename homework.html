@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Μάθημα 8 · Εργασία σπιτιού · PCEP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
+<style>
+:root{--navy:#0b2545;--navy2:#13315c;--gold:#ffd43b;--gold-soft:#fff6cc;--ink:#1f2937;--mid:#5b6b82;--bg:#f2f4f7;--green:#2e7d32;--red:#c62828}
+*{box-sizing:border-box}
+body{margin:0;font-family:Sora,Calibri,sans-serif;color:var(--ink);background:#fff;line-height:1.55}
+code,pre,.mono{font-family:"JetBrains Mono","Courier New",monospace}
+code{background:var(--bg);padding:1px 6px;border-radius:5px;font-size:.92em;color:var(--navy)}
+pre{background:var(--bg);border-radius:8px;padding:8px 12px;margin:8px 0;font-size:14px;color:var(--navy);overflow-x:auto}
+header{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;padding:12px 24px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+header h1{font-size:19px;margin:0;color:var(--gold)}
+header .grow{flex:1}
+header label{font-size:14px;color:#cfd8e3}
+header input{font-family:inherit;font-size:15px;padding:7px 10px;border-radius:8px;border:2px solid transparent;width:180px}
+header input.need{border-color:var(--gold)}
+.score{font-weight:700;font-size:15px;background:var(--navy2);padding:7px 14px;border-radius:999px}
+.score b{color:var(--gold)}
+.btn{font-family:inherit;font-size:14px;font-weight:600;border:0;border-radius:9px;padding:8px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.btn:disabled{opacity:.5;cursor:default}
+.b-gold{background:var(--gold);color:var(--navy)}
+.b-navy{background:var(--navy);color:#fff}
+.b-light{background:var(--bg);color:var(--navy)}
+.b-red{background:#fde8e8;color:var(--red)}
+main{max-width:980px;margin:0 auto;padding:10px 24px 80px}
+h2{font-size:26px;color:var(--navy);margin:34px 0 6px}
+.lead{color:var(--mid);margin:0 0 14px}
+.intro{background:var(--bg);border-radius:12px;padding:14px 18px;margin:16px 0}
+.group{margin-top:36px}
+.group h3{font-size:20px;color:var(--navy);margin:0 0 8px}
+.theory{background:var(--gold-soft);border-radius:12px;padding:10px 16px}
+.theory p{margin:6px 0}
+.theory pre{background:#fff}
+.item{border:2px solid var(--bg);border-radius:14px;margin:14px 0;overflow:hidden}
+.item .head{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--bg)}
+.item .id{font-weight:700;color:var(--navy);font-size:18px}
+.item .stars{color:#e0a800;letter-spacing:2px}
+.item .badge{margin-left:auto;font-size:13px;font-weight:700;border-radius:999px;padding:3px 12px;background:#fff;color:var(--mid)}
+.item.pass{border-color:var(--green)}
+.item.pass .badge{background:var(--green);color:#fff}
+.item .body{padding:6px 16px 14px}
+.task{margin:6px 0 4px}
+.helpbar{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.helpbox{display:none;border-radius:12px;padding:10px 16px;margin:8px 0}
+.helpbox.open{display:block}
+.helpbox.hint{background:var(--gold-soft)}
+.helpbox.explain{background:#eaf1fb}
+.helpbox p{margin:6px 0}
+details.exp{margin:6px 0}
+details.exp summary{cursor:pointer;color:var(--navy2);font-weight:600;font-size:14px}
+.ide{border:1px solid #d9dee6;border-radius:12px;overflow:hidden;margin:10px 0 6px;background:#fff}
+.ide .bar{display:flex;flex-wrap:wrap;gap:8px;padding:8px;background:var(--bg);border-bottom:1px solid #d9dee6;align-items:center}
+.ide .bar .status{margin-left:auto;font-size:13px;color:var(--mid)}
+.CodeMirror{height:auto;min-height:60px;font-family:"JetBrains Mono","Courier New",monospace;font-size:14px;line-height:1.5}
+.CodeMirror-scroll{max-height:480px}
+.cm-s-default .cm-comment{color:#7a869a;font-style:italic}
+.cm-s-default .cm-keyword{color:#7b2cbf;font-weight:700}
+.cm-s-default .cm-string{color:#2e7d32}
+.cm-s-default .cm-builtin{color:#13315c;font-weight:700}
+.cm-s-default .cm-number{color:#c2410c}
+.term{background:#0b1a30;color:#e8edf5;font-family:"JetBrains Mono",monospace;font-size:14px;padding:10px 14px;min-height:70px;max-height:240px;overflow-y:auto;white-space:pre-wrap;word-break:break-word}
+.term .err{color:#ff9b9b}
+.term .sys{color:#8fa3bf;font-style:italic}
+.term .tip{color:var(--gold)}
+.term input{background:transparent;border:0;border-bottom:1px solid var(--gold);color:var(--gold);font:inherit;outline:none;width:12em}
+.term .ans{color:var(--gold)}
+.verdict{display:none;padding:10px 14px;font-weight:600;font-size:15px}
+.verdict.ok{display:block;background:#eaf5ea;color:var(--green)}
+.verdict.no{display:block;background:#fde8e8;color:var(--red)}
+.verdict .diff{font-weight:400;font-size:14px;color:var(--ink);margin-top:4px}
+.verdict .diff code{background:#fff}
+.progress{height:10px;background:var(--bg);border-radius:999px;overflow:hidden;margin:8px 0 2px}
+.progress div{height:100%;background:var(--gold);width:0;transition:width .3s}
+ol.steps li{margin:8px 0}
+.warn{background:#fde8e8;border-radius:12px;padding:12px 16px;margin:14px 0}
+.msg{font-size:14px}
+footer{color:var(--mid);font-size:13px;text-align:center;margin-top:50px}
+@media (max-width:640px){header{padding:10px 14px}main{padding:6px 14px 60px}}
+.t{border-collapse:collapse;margin:8px 0}.t td{border:1px solid #cfd6e0;padding:4px 12px;text-align:center;font-family:'JetBrains Mono',monospace;background:#fff}.t td:first-child{font-family:inherit;text-align:left;background:transparent;font-weight:600}
+</style>
+</head>
+<body>
+<header>
+  <h1>🏠 Μάθημα 8 · Εργασία σπιτιού</h1>
+  <div class="grow"></div>
+  <label>Όνομα: <input id="name" placeholder="π.χ. Νίκος Π." autocomplete="off"></label>
+  <span class="score">✓ <b id="score">0</b> / <span id="maxscore">0</span></span>
+  <button class="btn b-gold" id="send">📤 Αποστολή κώδικα στο Teams</button>
+  <span class="msg" id="sendmsg"></span>
+</header>
+<main>
+  <div class="intro"><b>8 ασκήσεις με κείμενα.</b> Γράψε τον κώδικα και πάτα <b>▶ Τρέξε &amp; Έλεγξε</b>. Κόλλησες; Πάτα <b>💡 Υπόδειξη</b> ή <b>📖 Εξήγηση με παράδειγμα</b>. Στο τέλος πάτα <b>📤 Αποστολή</b> και ανέβασε το αρχείο στο Teams.</div>
+  <div class="progress"><div id="bar"></div></div>
+  <div id="items"></div>
+
+  <h2>📤 Αποστολή στο Teams</h2>
+  <ol class="steps">
+    <li>Γράψε το <b>όνομά σου</b> πάνω-πάνω, στη σκούρα μπάρα.</li>
+    <li>Πάτα <b>📤 Αποστολή κώδικα στο Teams</b>. Κατεβαίνει ένα αρχείο <code>mathima8_spiti_ΟΝΟΜΑ.py</code> στις <b>Λήψεις</b> (Downloads), με τον κώδικα όλων των ασκήσεων και ποιες πέρασαν τον έλεγχο.</li>
+    <li>Άνοιξε το <b>Teams</b> → ομάδα <b>«PCEP Korydallos 2026 - 2027»</b> → <b>Εργασίες</b> → την εργασία του μαθήματος.</li>
+    <li>Πάτα <b>+ Προσθήκη εργασίας</b> → <b>Αποστολή από αυτήν τη συσκευή</b> και διάλεξε το αρχείο.</li>
+    <li>Πάτα <b>Παράδοση</b>.</li>
+  </ol>
+  <div class="warn">⚠️ Ο κώδικάς σου μένει <b>μόνο σε αυτόν τον υπολογιστή και σε αυτόν τον browser</b>. Σε παράθυρο Επισκέπτη (Guest) ή σε άλλον υπολογιστή <b>χάνεται</b>. Πάτα «Αποστολή» πριν κλείσεις!</div>
+  <footer>ROBOTONIO-Lab · PCEP 2026-27 · Ο κώδικας τρέχει μέσα στον browser σου (Pyodide)</footer>
+</main>
+
+<script>
+const CONFIG = {"items": [{"id": "Σ1", "title": "Γράμματα σε θέσεις", "stars": 1, "task": "Από τη λέξη <code>KEYBOARD</code> τύπωσε το <b>3ο</b> γράμμα και το <b>προτελευταίο</b>, στην ίδια γραμμή: <code>Y R</code>", "starter": "word = \"KEYBOARD\"\n", "must": ["["], "hint": "<p>Το 3ο γράμμα έχει δείκτη <b>2</b> (ξεκινάμε από 0). Το προτελευταίο: <code>-2</code>.</p>", "explain": "<p><b>Η ιδέα:</b> οι δείκτες ξεκινούν από 0, άρα το «ν-οστό» γράμμα είναι στη θέση ν−1. Από το τέλος: <code>-1</code> τελευταίο, <code>-2</code> προτελευταίο.</p><p><b>Παράδειγμα:</b></p>", "example": "word = \"COMPUTER\"\nprint(\"1ο:\", word[0])\nprint(\"4ο:\", word[3])\nprint(\"τελευταίο:\", word[-1])\nprint(\"προτελευταίο:\", word[-2])\n", "expected": "Y R"}, {"id": "Σ2", "title": "Θέση και γράμμα", "stars": 1, "task": "Για τη λέξη <code>CAT</code> τύπωσε κάθε θέση και το γράμμα της:<pre>0 C\n1 A\n2 T</pre>", "starter": "word = \"CAT\"\n", "must": ["for", "len("], "hint": "<p><code>for i in range(len(word)):</code> δίνει 0, 1, 2. Το γράμμα είναι <code>word[i]</code>.</p>", "explain": "<p><b>Η ιδέα:</b> το <code>range(len(word))</code> δίνει όλους τους δείκτες της λέξης, από 0 έως <code>len - 1</code>. Έτσι έχεις και τη <b>θέση</b> (<code>i</code>) και το <b>γράμμα</b> (<code>word[i]</code>).</p><p><b>Παράδειγμα:</b></p>", "example": "word = \"DOG\"\nprint(\"Η λέξη έχει\", len(word), \"γράμματα\")\nfor i in range(len(word)):\n    print(\"θέση\", i, \"→\", word[i])\n", "expected": "0 C\n1 A\n2 T"}, {"id": "Σ3", "title": "Κόψε στα δύο", "stars": 2, "task": "Από το <code>PCEP-2027</code> τύπωσε σε δύο γραμμές <code>PCEP</code> και <code>2027</code>, με slicing.", "starter": "code = \"PCEP-2027\"\n", "must": ["[", ":"], "hint": "<p>Η παύλα είναι στη θέση 4. Πριν από αυτήν: <code>[:4]</code>. Μετά από αυτήν, ως το τέλος: <code>[5:]</code>.</p>", "explain": "<p><b>Η ιδέα:</b> <code>[:x]</code> = από την αρχή έως <b>πριν</b> το x. <code>[x:]</code> = από το x ως το τέλος. Μέτρα θέσεις με το δάχτυλο: P=0, C=1, E=2, P=3, -=4…</p><p><b>Παράδειγμα:</b></p>", "example": "date = \"2026/11\"\nprint(\"έτος:\", date[:4])\nprint(\"μήνας:\", date[5:])\nprint(\"θέση της /:\", 4, \"→\", date[4])\n", "expected": "PCEP\n2027"}, {"id": "Σ4", "title": "Ανάποδα με for", "stars": 2, "task": "Τύπωσε το <code>PYTHON</code> ανάποδα (<code>NOHTYP</code>) <b>χωρίς</b> <code>[::-1]</code>, με <code>for</code>.", "starter": "word = \"PYTHON\"\nreverse = \"\"\n", "must": ["for"], "hint": "<p>Αν βάζεις κάθε νέο γράμμα <b>μπροστά</b>: <code>reverse = c + reverse</code>, τι γίνεται;</p>", "explain": "<p><b>Η ιδέα:</b> με <code>s = s + c</code> το νέο γράμμα πάει <b>πίσω</b> (κανονική σειρά). Με <code>s = c + s</code> πάει <b>μπροστά</b>, οπότε στο τέλος η σειρά βγαίνει ανάποδα.</p><p><b>Παράδειγμα:</b> δες βήμα-βήμα:</p>", "example": "s = \"\"\nfor c in \"ABC\":\n    s = c + s\n    print(\"τώρα:\", s)\n", "expected": "NOHTYP"}, {"id": "Σ5", "title": "Πόσες λέξεις;", "stars": 2, "task": "Η πρόταση <code>Python is fun to learn</code> έχει λέξεις χωρισμένες με ένα κενό. Μέτρα τα κενά και τύπωσε <code>Λέξεις: 5</code>", "starter": "text = \"Python is fun to learn\"\n", "must": ["for"], "hint": "<p>Μέτρα πόσες φορές το γράμμα είναι κενό. Οι λέξεις είναι πάντα <b>ένα παραπάνω</b> από τα κενά.</p>", "explain": "<p><b>Η ιδέα:</b> μετρητής, όπως στα φωνήεντα, αλλά για τον χαρακτήρα <code>\" \"</code>. Ανάμεσα σε 2 λέξεις υπάρχει 1 κενό, σε 3 λέξεις 2 κενά, άρα λέξεις = κενά + 1.</p><p><b>Παράδειγμα:</b> πόσα θαυμαστικά;</p>", "example": "text = \"Γεια! Τι κάνεις! Ωραία!\"\ncount = 0\nfor c in text:\n    if c == \"!\":\n        count = count + 1\nprint(\"Θαυμαστικά:\", count)\n", "expected": "Λέξεις: 5"}, {"id": "Σ6", "title": "Μισό κεφαλαία", "stars": 2, "task": "Από το <code>hello world</code> φτιάξε <code>HELLO world</code>: κεφαλαία μόνο η πρώτη λέξη.", "starter": "text = \"hello world\"\n", "must": ["upper("], "hint": "<p>Κόψε το κείμενο στα δύο (<code>[:5]</code> και <code>[5:]</code>), κάνε <code>upper()</code> μόνο το πρώτο κομμάτι, και κόλλησέ τα.</p>", "explain": "<p><b>Η ιδέα:</b> το κείμενο δεν αλλάζει, οπότε φτιάχνεις <b>καινούριο</b> από κομμάτια. Το <code>upper()</code> εφαρμόζεται σε όποιο κομμάτι θέλεις.</p><p><b>Παράδειγμα:</b></p>", "example": "text = \"good morning\"\nprint(text[:4].upper() + text[4:])\nprint(text[:5] + text[5:].upper())\nprint(text)  # το αρχικό δεν άλλαξε!\n", "expected": "HELLO world"}, {"id": "Σ7", "title": "Κρυφό μήνυμα", "stars": 3, "task": "Αντικατέστησε κάθε φωνήεν (a, e, i, o, u) με <code>*</code> στο <code>programming is cool</code>:<pre>pr*gr*mm*ng *s c**l</pre>", "starter": "text = \"programming is cool\"\nsecret = \"\"\n", "must": ["for", "in"], "hint": "<p>Χτίσε νέο κείμενο γράμμα-γράμμα. Αν <code>c in \"aeiou\"</code> βάλε <code>\"*\"</code>, αλλιώς βάλε το ίδιο το <code>c</code>. Όπως το display της Κρεμάλας!</p>", "explain": "<p><b>Η ιδέα:</b> όπως το <code>display</code> της Κρεμάλας: περνάς κάθε γράμμα και αποφασίζεις τι θα κολλήσεις στο νέο κείμενο.</p><p><b>Παράδειγμα:</b> κρύψε τα ψηφία:</p>", "example": "text = \"code 1234 ok\"\nresult = \"\"\nfor c in text:\n    if c in \"0123456789\":\n        result = result + \"#\"\n    else:\n        result = result + c\nprint(result)\n", "expected": "pr*gr*mm*ng *s c**l"}, {"id": "Σ8", "title": "Πόσες φορές το ana;", "stars": 3, "task": "Πόσες φορές εμφανίζεται το <code>ana</code> μέσα στο <code>bananarama</code>; Τύπωσε <code>Το ana εμφανίζεται 2 φορές</code>", "starter": "text = \"bananarama\"\ncount = 0\n", "must": ["for", "range("], "hint": "<p>Πάρε κάθε κομμάτι 3 γραμμάτων: <code>text[i:i + 3]</code>, για <code>i</code> από 0 μέχρι <code>len(text) - 3</code>. Σύγκρινέ το με <code>\"ana\"</code>.</p>", "explain": "<p><b>Η ιδέα:</b> ένα «παράθυρο» 3 γραμμάτων που προχωράει ένα-ένα: <code>[0:3]</code>, <code>[1:4]</code>, <code>[2:5]</code>… Το τελευταίο παράθυρο ξεκινά στο <code>len - 3</code>, γι' αυτό <code>range(len(text) - 2)</code>.</p><p><b>Παράδειγμα:</b> δες όλα τα παράθυρα:</p>", "example": "text = \"hello\"\nfor i in range(len(text) - 2):\n    print(i, text[i:i + 3])\n", "expected": "Το ana εμφανίζεται 2 φορές"}], "store": "pcep_l08_home_v1", "filePrefix": "mathima8_spiti", "fileTitle": "PCEP · Μάθημα 8 · Εργασία σπιτιού (κείμενα)"};
+const ITEMS = CONFIG.items;
+const PYODIDE_URL = "https://cdn.jsdelivr.net/pyodide/v0.29.4/full/";
+const STORE = CONFIG.store;
+const CHECK_TIMEOUT_MS = 8000;
+const MAX_OUT = 20000;
+
+/* ---------- storage ---------- */
+let state = { name: "", codes: {}, passed: {} };
+try { const s = JSON.parse(localStorage.getItem(STORE)); if (s) state = Object.assign(state, s); } catch (e) {}
+function save() { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) {} }
+
+/* ---------- python runner (one worker) ---------- */
+const WORKER_SRC = `
+importScripts("${PYODIDE_URL}pyodide.js");
+let py = null, pendingInput = null, total = 0, flooded = false;
+const LIMIT = ${MAX_OUT};
+const dec = new TextDecoder();
+async function boot() {
+  py = await loadPyodide({ indexURL: "${PYODIDE_URL}" });
+  py.setStdout({ write: (buf) => {
+    total += buf.length;
+    if (total > LIMIT) { if (!flooded) { flooded = true; postMessage({ t: "flood" }); } throw new Error("too much output"); }
+    postMessage({ t: "out", s: dec.decode(buf, { stream: true }) }); return buf.length; } });
+  py.setStderr({ write: (buf) => { postMessage({ t: "err", s: dec.decode(buf, { stream: true }) }); return buf.length; } });
+  py.globals.set("__js_input", (p) => new Promise((res) => { pendingInput = res; postMessage({ t: "input", p: p }); }));
+  await py.runPythonAsync(\`
+import sys, asyncio
+try:
+    sys.stdout.reconfigure(line_buffering=True)
+except Exception:
+    pass
+async def __input(prompt=""):
+    sys.stdout.write(str(prompt))
+    sys.stdout.flush()
+    return str(await __js_input(""))
+async def __sleep(s):
+    sys.stdout.flush()
+    await asyncio.sleep(s)
+\`);
+  postMessage({ t: "ready" });
+}
+const booted = boot().catch((e) => postMessage({ t: "fatal", s: String(e) }));
+onmessage = async (e) => {
+  const m = e.data;
+  if (m.t === "input") { if (pendingInput) { const r = pendingInput; pendingInput = null; r(m.v); } return; }
+  if (m.t === "run") {
+    await booted;
+    total = 0; flooded = false;
+    const ns = py.globals.get("dict")();
+    ns.set("__input", py.globals.get("__input"));
+    ns.set("__sleep", py.globals.get("__sleep"));
+    ns.set("__name__", "__main__");
+    try {
+      await py.runPythonAsync(m.code, { globals: ns, filename: "kodikas.py" });
+      py.runPython("import sys; sys.stdout.flush(); sys.stderr.flush()");
+      postMessage({ t: "done", ok: true });
+    } catch (err) {
+      try { py.runPython("import sys; sys.stdout.flush()"); } catch (_) {}
+      postMessage({ t: "pyerr", s: String(err.message || err) });
+      postMessage({ t: "done", ok: false });
+    } finally { ns.destroy(); }
+  }
+};`;
+
+let worker = null, workerReady = false, active = null;
+function makeWorker() {
+  workerReady = false;
+  const url = URL.createObjectURL(new Blob([WORKER_SRC], { type: "text/javascript" }));
+  worker = new Worker(url);
+  worker.onmessage = (e) => {
+    const m = e.data;
+    if (m.t === "ready") { workerReady = true; if (active && active.waiting) { active.waiting = false; active.term.clearSys(); startActive(); } return; }
+    if (m.t === "fatal") { if (active) active.term.line("Δεν φόρτωσε η Python. Έλεγξε τη σύνδεση στο internet και ξαναφόρτωσε τη σελίδα.", "err"); finish(false); return; }
+    if (!active) return;
+    if (m.t === "flood") { active.term.line("■ Πάρα πολλή έξοδος — μήπως ο βρόχος δεν σταματάει ποτέ; (π.χ. ξέχασες να αλλάζεις τη μεταβλητή)", "tip"); stopRun(true); return; }
+    if (m.t === "out" || m.t === "err") {
+      if (m.t === "out") active.out += m.s;
+      active.term.write(m.s, m.t === "err" ? "err" : null);
+    }
+    else if (m.t === "input") {
+      if (active.auto) {
+        if (!active.auto.length) { active.term.line("■ Το πρόγραμμα ζήτησε περισσότερες απαντήσεις απ' όσες έχει η δοκιμαστική παρτίδα. Μήπως δεν τελειώνει σωστά (νίκη / ζωές);", "tip"); active.tooMany = true; stopRun(true); return; }
+        const v = active.auto.shift(); active.term.write(v + "\n", "ans"); worker.postMessage({ t: "input", v });
+      } else active.term.ask((v) => worker.postMessage({ t: "input", v }));
+    }
+    else if (m.t === "pyerr") active.term.error(m.s);
+    else if (m.t === "done") { active.term.line(m.ok ? "— Τέλος προγράμματος —" : "— Σταμάτησε με σφάλμα —", "sys"); finish(m.ok); }
+  };
+}
+function startActive() {
+  worker.postMessage({ t: "run", code: active.code });
+  if (active.timed) active.timer = setTimeout(() => {
+    if (!active) return;
+    active.term.line("⏱ Το πρόγραμμα τρέχει πάνω από 8 δευτερόλεπτα. Μήπως ο βρόχος δεν σταματάει ποτέ;", "tip");
+    stopRun(true);
+  }, CHECK_TIMEOUT_MS);
+}
+function finish(ok) {
+  if (!active) return;
+  const a = active; active = null;
+  clearTimeout(a.timer);
+  a.ui.running(false);
+  if (a.onDone) a.onDone(ok, a.out);
+}
+function wrapCalls(code, re, fn) {
+  let out = "", i = 0, m;
+  re.lastIndex = 0;
+  while ((m = re.exec(code))) {
+    if (m.index < i) continue;
+    let j = m.index + m[0].length, depth = 1, q = null;
+    for (; j < code.length && depth; j++) {
+      const ch = code[j];
+      if (q) { if (ch === "\\") j++; else if (ch === q) q = null; }
+      else if (ch === '"' || ch === "'") q = ch;
+      else if (ch === "(") depth++;
+      else if (ch === ")") depth--;
+    }
+    if (depth) break;
+    out += code.slice(i, m.index) + "(await " + fn + "(" + code.slice(m.index + m[0].length, j - 1) + "))";
+    i = j; re.lastIndex = j;
+  }
+  return out + code.slice(i);
+}
+function transform(code) {
+  return wrapCalls(wrapCalls(code, /\binput\s*\(/g, "__input"), /\btime\s*\.\s*sleep\s*\(/g, "__sleep");
+}
+function runCode(code, term, ui, onDone, auto) {
+  if (active) stopRun(true);
+  if (!worker) makeWorker();
+  term.clear();
+  const timed = !!auto || !/\binput\s*\(/.test(code);
+  active = { term, ui, code: transform(code), waiting: !workerReady, out: "", onDone, timed, auto: auto ? auto.slice() : null };
+  ui.running(true);
+  if (workerReady) startActive();
+  else term.line("Φορτώνει η Python… (μόνο την πρώτη φορά, λίγα δευτερόλεπτα)", "sys");
+}
+function stopRun(silent) {
+  if (!active) return;
+  worker.terminate(); worker = null; workerReady = false;
+  if (!silent) active.term.line("■ Σταμάτησες το πρόγραμμα.", "sys");
+  active.term.closeAsk();
+  finish(false);
+  makeWorker();
+}
+
+/* ---------- terminal ---------- */
+function Terminal(el) {
+  let askEl = null, pend = "", raf = 0;
+  const scroll = () => { el.scrollTop = el.scrollHeight; };
+  const flush = () => {
+    if (raf) { cancelAnimationFrame(raf); raf = 0; }
+    if (!pend) return;
+    const sp = document.createElement("span"); sp.textContent = pend; pend = ""; el.appendChild(sp);
+    while (el.childNodes.length > 400) el.removeChild(el.firstChild);
+    scroll();
+  };
+  const t = {
+    clear() { pend = ""; if (raf) { cancelAnimationFrame(raf); raf = 0; } el.textContent = ""; askEl = null; },
+    clearSys() { el.querySelectorAll(".sys").forEach((n) => n.remove()); },
+    write(s, cls) {
+      if (!cls) { pend += s; if (!raf) raf = requestAnimationFrame(flush); return; }
+      flush(); const sp = document.createElement("span"); sp.className = cls; sp.textContent = s; el.appendChild(sp); scroll();
+    },
+    line(s, cls) { flush(); if (el.textContent && !el.textContent.endsWith("\n")) t.write("\n"); t.write(s + "\n", cls); },
+    ask(cb) {
+      flush();
+      const inp = document.createElement("input"); inp.setAttribute("aria-label", "Η απάντησή σου");
+      el.appendChild(inp); askEl = inp; scroll(); inp.focus();
+      inp.addEventListener("keydown", (ev) => {
+        if (ev.key !== "Enter") return;
+        const v = inp.value; const sp = document.createElement("span"); sp.className = "ans"; sp.textContent = v + "\n";
+        inp.replaceWith(sp); askEl = null; scroll(); cb(v);
+      });
+    },
+    closeAsk() { if (askEl) { askEl.remove(); askEl = null; } },
+    error(msg) {
+      const lines = msg.split("\n"); const i = lines.findIndex((l) => l.includes('File "kodikas.py"'));
+      const keep = (i >= 0 ? lines.slice(i) : lines.slice(-3)).filter((l) => l.trim()).join("\n").replace(/kodikas\.py/g, "ο κώδικάς σου");
+      t.line(keep, "err");
+      const last = lines.filter((l) => l.trim()).pop() || "";
+      const tip = hint(last); if (tip) t.line("💡 " + tip, "tip");
+    },
+  };
+  return t;
+}
+function hint(e) {
+  if (/name '_+' is not defined/.test(e)) return "Συμπλήρωσε τα κενά ___ με τη σωστή τιμή.";
+  if (/can only concatenate str \(not "int"\)/.test(e)) return "Κολλάς κείμενο με αριθμό. Μήπως ξέχασες το str( );";
+  if (/unsupported operand type.*'int' and 'str'/.test(e)) return "Προσθέτεις αριθμό με κείμενο. Μήπως χρειάζεται int( ) ή str( );";
+  if (/'(int|str)' object is not iterable/.test(e)) return "Το for θέλει κάτι να «περάσει»: range(...) ή κείμενο. Μήπως ξέχασες το range( );";
+  if (/invalid literal for int/.test(e)) return "Το int( ) πήρε κάτι που δεν είναι ακέραιος.";
+  if (/NameError/.test(e)) { const m = e.match(/name '(.+?)'/); return "Η Python δεν ξέρει το «" + (m ? m[1] : "?") + "». Ορθογραφία; Το όρισες πριν το χρησιμοποιήσεις;"; }
+  if (/IndentationError/.test(e)) return "Πρόβλημα με τα κενά στην αρχή της γραμμής (εσοχή). Ό,τι είναι μέσα στο for θέλει 4 κενά.";
+  if (/'break' outside loop|'continue' (not properly in|outside) loop/.test(e)) return "Το break / continue πρέπει να είναι μέσα σε βρόχο (με εσοχή).";
+  if (/await.*outside/.test(e)) return "Μην βάζεις input( ) μέσα σε def σε αυτή τη σελίδα.";
+  if (/SyntaxError/.test(e)) return "Λάθος σύνταξης: έλεγξε άνω-κάτω τελείες ( : ) στο τέλος του for/if, παρενθέσεις και εισαγωγικά.";
+  if (/ZeroDivisionError/.test(e)) return "Διαίρεση με το μηδέν!";
+  return "";
+}
+
+/* ---------- checking ---------- */
+function norm(s) { const raw = s.replace(/\r/g, "").split("\n").map((x) => x.replace(/\s+$/, "").replace(/ {2,}/g, " ")); const l = []; raw.forEach((x) => { if (x === "" && l.length && l[l.length - 1] === "") return; l.push(x); }); while (l.length && !l[l.length - 1]) l.pop(); return l; }
+function stripComments(code) { return code.split("\n").map((l) => l.replace(/#.*$/, "")).join("\n"); }
+function verdict(item, ok, out, code) {
+  if (!ok) return { pass: false, html: "✗ Το πρόγραμμα δεν τελείωσε κανονικά. Διόρθωσε το σφάλμα και ξαναδοκίμασε." };
+  const got = norm(out), exp = norm(item.expected);
+  let n = Math.max(got.length, exp.length), bad = -1;
+  for (let i = 0; i < n; i++) if ((got[i] ?? null) !== (exp[i] ?? null)) { bad = i; break; }
+  const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  if (bad >= 0) {
+    let d;
+    if (got.length === 0) d = "Δεν τύπωσε τίποτα.";
+    else if (bad >= got.length) d = `Λείπουν γραμμές. Μετά τη γραμμή ${got.length} περίμενα: <code>${esc(exp[bad])}</code>`;
+    else if (bad >= exp.length) d = `Τύπωσες περισσότερες γραμμές απ' όσες πρέπει. Η γραμμή ${bad + 1} (<code>${esc(got[bad])}</code>) περισσεύει.`;
+    else d = `Γραμμή ${bad + 1}: περίμενα <code>${esc(exp[bad])}</code>, τύπωσες <code>${esc(got[bad])}</code>`;
+    return { pass: false, html: "✗ Όχι ακόμα!<div class='diff'>" + d + "</div>" };
+  }
+  const clean = stripComments(code);
+  const miss = (item.must || []).filter((m) => !clean.includes(m));
+  if (miss.length) return { pass: false, html: "✗ Η έξοδος είναι σωστή, αλλά πρέπει να χρησιμοποιήσεις: " + miss.map((m) => "<code>" + esc(m.replace("(", "")) + "</code>").join(", ") };
+  return { pass: true, html: "✓ Σωστό! Μπράβο!" };
+}
+
+/* ---------- IDE widget ---------- */
+function makeIDE(host, opts) {
+  host.classList.add("ide");
+  const interactive = !!(opts.check && opts.check.inputs);
+  host.innerHTML = `<div class="bar">${interactive ? '<button class="btn b-navy play">▶ Παίξε</button><button class="btn b-gold run">✓ Έλεγχος</button>' : `<button class="btn b-navy run">${opts.check ? "▶ Τρέξε & Έλεγξε" : "▶ Τρέξε"}</button>`}<button class="btn b-red stop" disabled>■ Σταμάτα</button>${opts.reset ? '<button class="btn b-light reset">↺ Από την αρχή</button>' : ""}<span class="status"></span></div><div class="ed"></div><div class="term" aria-live="polite"></div><div class="verdict"></div>`;
+  const cm = CodeMirror(host.querySelector(".ed"), {
+    value: opts.value, mode: "python", lineNumbers: true, indentUnit: 4, tabSize: 4, indentWithTabs: false, viewportMargin: Infinity,
+    extraKeys: { Tab: (c) => c.somethingSelected() ? c.indentSelection("add") : c.replaceSelection("    "), "Shift-Tab": (c) => c.indentSelection("subtract") },
+  });
+  if (opts.onChange) cm.on("change", () => opts.onChange(cm.getValue()));
+  const term = Terminal(host.querySelector(".term"));
+  const vEl = host.querySelector(".verdict");
+  const runB = host.querySelector(".run"), stopB = host.querySelector(".stop"), st = host.querySelector(".status");
+  const playB = host.querySelector(".play");
+  const ui = { running(on) { runB.disabled = on; if (playB) playB.disabled = on; stopB.disabled = !on; st.textContent = on ? "τρέχει…" : ""; } };
+  if (playB) playB.onclick = () => { vEl.className = "verdict"; vEl.innerHTML = ""; runCode(cm.getValue(), term, ui, null); };
+  term.line("Πάτα ▶ για να τρέξει ο κώδικας.", "sys");
+  runB.onclick = () => {
+    vEl.className = "verdict"; vEl.innerHTML = "";
+    const code = cm.getValue();
+    runCode(code, term, ui, opts.check ? (ok, out) => {
+      const v = verdict(opts.check, ok, out, code);
+      vEl.className = "verdict " + (v.pass ? "ok" : "no"); vEl.innerHTML = v.html;
+      opts.onVerdict && opts.onVerdict(v.pass);
+    } : null, interactive ? opts.check.inputs : null);
+  };
+  stopB.onclick = () => stopRun(false);
+  const rb = host.querySelector(".reset");
+  if (rb) rb.onclick = () => {
+    if (rb.dataset.armed) { delete rb.dataset.armed; rb.textContent = "↺ Από την αρχή"; cm.setValue(opts.reset()); term.clear(); vEl.className = "verdict"; term.line("Ο κώδικας επανήλθε.", "sys"); return; }
+    rb.dataset.armed = "1"; rb.textContent = "Σίγουρα; Πάτα ξανά";
+    setTimeout(() => { if (rb.dataset.armed) { delete rb.dataset.armed; rb.textContent = "↺ Από την αρχή"; } }, 4000);
+  };
+  return cm;
+}
+
+/* ---------- build page ---------- */
+const host = document.getElementById("items");
+const editors = {};
+ITEMS.forEach((x) => {
+  if (x.group) {
+    const g = document.createElement("div"); g.className = "group";
+    g.innerHTML = `<h3>${x.group}</h3>${x.theory ? `<div class="theory">${x.theory}</div>` : ""}`;
+    host.appendChild(g);
+  }
+  const card = document.createElement("div");
+  card.className = "item"; card.id = "item-" + x.id;
+  card.innerHTML = `<div class="head"><span class="id">${x.id} · ${x.title}</span>${x.stars ? `<span class="stars">${"★".repeat(x.stars)}</span>` : ""}<span class="badge">όχι ακόμα</span></div>
+  <div class="body"><div class="task">${x.task}</div>
+  <details class="exp"><summary>${x.inputs ? "👀 Η δοκιμαστική παρτίδα του Ελέγχου (με κίτρινο οι απαντήσεις)" : "👀 Τι πρέπει να τυπώσει"}</summary><pre></pre></details>
+  ${x.hint ? `<div class="helpbar"><button class="btn b-light hb">💡 Υπόδειξη</button><button class="btn b-light eb">📖 Εξήγηση με παράδειγμα</button></div>
+  <div class="helpbox hint">${x.hint}</div><div class="helpbox explain">${x.explain}<div class="exide"></div><p>Δοκίμασε να αλλάξεις το παράδειγμα και ξανατρέξε το. Μετά γύρνα στην άσκηση!</p></div>` : ""}
+  <div class="idehost"></div></div>`;
+  if (x.transcript) {
+    const pre = card.querySelector("details pre"); const ans = x.inputs.slice();
+    x.transcript.replace(/\n{3,}/g, "\n[ … κενές γραμμές … ]\n").split("\n").forEach((line) => {
+      const m = ans.length && line.endsWith(": " + ans[0]) ? ans.shift() : null;
+      if (m != null) { pre.append(line.slice(0, line.length - m.length)); const b = document.createElement("b"); b.style.background = "#ffd43b"; b.textContent = m; pre.append(b, "\n"); }
+      else pre.append(line + "\n");
+    });
+  } else card.querySelector("details pre").textContent = x.expected;
+  host.appendChild(card);
+  if (x.hint) {
+    const hb = card.querySelector(".hb"), eb = card.querySelector(".eb");
+    const hbox = card.querySelector(".helpbox.hint"), ebox = card.querySelector(".helpbox.explain");
+    let exMade = false;
+    hb.onclick = () => { hbox.classList.toggle("open"); };
+    eb.onclick = () => {
+      ebox.classList.toggle("open");
+      if (!exMade) { exMade = true; makeIDE(ebox.querySelector(".exide"), { value: x.example }); }
+    };
+  }
+  editors[x.id] = makeIDE(card.querySelector(".idehost"), {
+    value: state.codes[x.id] ?? x.starter,
+    check: x,
+    reset: () => x.starter,
+    onChange: (v) => { state.codes[x.id] = v; if (state.passed[x.id]) { state.passed[x.id] = false; refresh(); setBadge(x.id, "άλλαξε — ξανατρέξε"); } save(); },
+    onVerdict: (p) => { state.passed[x.id] = p; save(); refresh(); },
+  });
+});
+function setBadge(id, txt) { document.querySelector("#item-" + id + " .badge").textContent = txt; }
+function refresh() {
+  let n = 0;
+  ITEMS.forEach((x) => {
+    const p = !!state.passed[x.id];
+    document.getElementById("item-" + x.id).classList.toggle("pass", p);
+    if (p) { n++; setBadge(x.id, "✓ σωστό"); }
+    else if (document.querySelector("#item-" + x.id + " .badge").textContent === "✓ σωστό") setBadge(x.id, "όχι ακόμα");
+  });
+  document.getElementById("score").textContent = n;
+  document.getElementById("maxscore").textContent = ITEMS.length;
+  document.getElementById("bar").style.width = (100 * n / ITEMS.length) + "%";
+}
+refresh();
+
+/* ---------- name + download ---------- */
+const nameEl = document.getElementById("name");
+nameEl.value = state.name || "";
+nameEl.oninput = () => { state.name = nameEl.value; save(); nameEl.classList.remove("need"); };
+document.getElementById("send").onclick = () => {
+  const msg = document.getElementById("sendmsg");
+  const name = nameEl.value.trim();
+  if (!name) { nameEl.classList.add("need"); nameEl.focus(); msg.textContent = "← Γράψε πρώτα το όνομά σου"; return; }
+  msg.textContent = "";
+  const passed = ITEMS.filter((x) => state.passed[x.id]);
+  const d = new Date();
+  const parts = [
+    "# ===========================================",
+    "# " + CONFIG.fileTitle,
+    "# Μαθητής: " + name,
+    "# Ημερομηνία: " + d.toLocaleDateString("el-GR") + " " + d.toLocaleTimeString("el-GR", { hour: "2-digit", minute: "2-digit" }),
+    "# Πέρασαν τον αυτόματο έλεγχο: " + passed.length + " / " + ITEMS.length + (passed.length ? " (" + passed.map((x) => x.id).join(", ") + ")" : ""),
+    "# ===========================================",
+    "",
+  ];
+  ITEMS.forEach((x) => {
+    const code = (editors[x.id] ? editors[x.id].getValue() : (state.codes[x.id] ?? x.starter)).replace(/\s+$/, "");
+    const touched = state.codes[x.id] != null && state.codes[x.id] !== x.starter;
+    parts.push("", "# ---- " + x.id + " · " + x.title + " ---- " + (state.passed[x.id] ? "✓ ΣΩΣΤΟ" : touched ? "✗ δεν πέρασε τον έλεγχο" : "— δεν το δούλεψα"));
+    parts.push(code);
+  });
+  const blob = new Blob([parts.join("\n") + "\n"], { type: "text/x-python;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = CONFIG.filePrefix + "_" + name.replace(/[\\/:*?"<>|.]+/g, "").replace(/\s+/g, "_") + ".py";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  msg.textContent = "✔ Κατέβηκε! Ανέβασέ το στο Teams";
+};
+makeWorker();
+</script>
+</body>
+</html>
